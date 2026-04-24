@@ -4,35 +4,43 @@ import matplotlib.pyplot as plt
 # قراءة البيانات
 data = pd.read_csv("data.csv")
 
-# عرض البيانات
-print("=== Data ===")
+print("=== ORIGINAL DATA ===")
 print(data)
 
 # احصائيات
 avg = data["score"].mean()
-max_score = data["score"].max()
-min_score = data["score"].min()
+median = data["score"].median()
+std = data["score"].std()
 
-print("\n=== Statistics ===")
+print("\n=== STATS ===")
 print("Average:", avg)
-print("Max:", max_score)
-print("Min:", min_score)
+print("Median:", median)
+print("Std Dev:", std)
 
-# فلترة (اللي درجاتهم أكبر من 85)
-high_scores = data[data["score"] > 85]
+# تصنيف الدرجات
+def grade(score):
+    if score >= 90:
+        return "A"
+    elif score >= 80:
+        return "B"
+    elif score >= 70:
+        return "C"
+    else:
+        return "F"
 
-print("\n=== High Scores (>85) ===")
-print(high_scores)
+data["grade"] = data["score"].apply(grade)
 
-# ترتيب تنازلي
-sorted_data = data.sort_values(by="score", ascending=False)
+print("\n=== WITH GRADES ===")
+print(data)
 
-print("\n=== Sorted Data ===")
-print(sorted_data)
+# حفظ ملف النتيجة
+data.to_csv("result.csv", index=False)
+print("\nSaved as result.csv")
 
-# رسم بياني
+# الرسم البياني
 plt.bar(data["name"], data["score"])
 plt.title("Student Scores")
 plt.xlabel("Name")
 plt.ylabel("Score")
+
 plt.show()
